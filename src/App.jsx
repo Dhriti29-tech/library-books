@@ -22,16 +22,21 @@
 //   )
 // }
 
-import React from 'react'
-import FunctionalComponent from "./components/FunctionalComponent"
-import FetchData from './components/FetchData'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Alljobs from "./components/pages/alljobs";
+import About from "./components/pages/about";
+import Navbar from "./components/pages/navbar";
 
-export default function App() {
+function App() {
   return (
-    <div>
-      <h2>JOB Portal</h2>
-      <FunctionalComponent name="Rahul" course="b.tech" />
-      <FetchData />
-    </div>
-  )
+    <BrowserRouter>
+      <Navbar />
+      <Routes>
+        <Route path="/" element={<Alljobs />} />
+        <Route path="/about" element={<About />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
+
+export default App;
